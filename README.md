@@ -18,7 +18,7 @@
 
 ## Licenses
 
-- **Dataset license:** The PolandSL dataset used in this application is provided under **Creative Commons Attribution 4.0 International (CC BY 4.0)** — https://creativecommons.org/licenses/by/4.0/. You may share and adapt the data provided you give appropriate credit, link to the license, and indicate if changes were made.
+- **Dataset license:** The PolandSL dataset used in this application is provided under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the data provided you give appropriate credit, link to the license, and indicate if changes were made.
 - **Application code license:** MIT
 
 ## Data dictionary

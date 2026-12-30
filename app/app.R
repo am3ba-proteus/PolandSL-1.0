@@ -6,7 +6,7 @@ library(shiny)
 library(bslib)
 library(data.table)
 library(readxl)
-library(writexl)
+# library(writexl)
 library(DT)
 library(stringr)
 library(stringi)
@@ -38,6 +38,20 @@ ui <- page_navbar(
   theme = bs_theme(preset = "minty", primary = "#8A9A5B"),
   lang = "en",
 
+  download_handler_js <- tags$script(HTML("
+  Shiny.addCustomMessageHandler('download_csv', function(msg) {
+    const blob = new Blob([msg.csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = msg.filename || 'results.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+")),
+  
   # Search Panel
   nav_panel(
     title = "Search taxa",
@@ -114,16 +128,9 @@ ui <- page_navbar(
               class = "btn-sm btn-outline-primary"
             ),
             title = "Export search results",
+
+            # NO XLSX OUTPUT ------------
             radioButtons(
-              inputId = "download_format",
-              label = "Format",
-              choices = c("CSV" = "csv", "Excel (.xlsx)" = "xlsx"),
-              selected = "csv",
-              inline = TRUE
-            ),
-            conditionalPanel(
-              condition = "input.download_format === 'csv'",
-              radioButtons(
                 inputId = "download_sep",
                 label = "CSV separator",
                 choices = c(
@@ -132,10 +139,34 @@ ui <- page_navbar(
                 ),
                 selected = ";",
                 inline = TRUE
-              )
-            ),
-            downloadButton(
-              outputId = "download_results",
+              ),
+            # ----------------------------
+            
+            # XLSX OUTPUT INCLUDED -----------------------
+            # radioButtons(
+            #   inputId = "download_format",
+            #   label = "Format",
+            #   choices = c("CSV" = "csv", "Excel (.xlsx)" = "xlsx"),
+            #   selected = "csv",
+            #   inline = TRUE
+            # ),
+            # conditionalPanel(
+            #   condition = "input.download_format === 'csv'",
+            #   radioButtons(
+            #     inputId = "download_sep",
+            #     label = "CSV separator",
+            #     choices = c(
+            #       "Semicolon (;)" = ";",
+            #       "Comma (,)" = ","
+            #     ),
+            #     selected = ";",
+            #     inline = TRUE
+            #   )
+            # ),
+            # ------------------------------------
+              
+            actionButton(
+              inputId = "download_results",
               label = "Download file",
               class = "btn-primary w-100 mt-2"
             )
@@ -214,23 +245,23 @@ server <- function(input, output, session) {
       input$names
     }
 
-  query_names <- as.character(query_names)
-  query_names <- query_names[!is.na(query_names) & nzchar(query_names)]
-  req(length(query_names) > 0)
+    query_names <- as.character(query_names)
+    query_names <- query_names[!is.na(query_names) & nzchar(query_names)]
+    req(length(query_names) > 0)
 
-  # Perform matching
-  matching_results <- match_function(query_names, lookup_plsl)
-    
-  # Add required columns
-  complete_results <- matching_results |> 
-    left_join(
-      y = plsl |> 
-        mutate(PolandSL_taxonID = as.character(PolandSL_taxonID)) |> 
-        select(all_of(unique(c("PolandSL_taxonID", cols)))),
-      by = "PolandSL_taxonID"
-    )
-    
-  complete_results
+    # Perform matching
+    matching_results <- match_function(query_names, lookup_plsl)
+      
+    # Add required columns
+    complete_results <- matching_results |> 
+      left_join(
+        y = plsl |> 
+          mutate(PolandSL_taxonID = as.character(PolandSL_taxonID)) |> 
+          select(all_of(unique(c("PolandSL_taxonID", cols)))),
+        by = "PolandSL_taxonID"
+      )
+      
+    complete_results
 
   }, ignoreInit = TRUE)
 
@@ -245,28 +276,73 @@ server <- function(input, output, session) {
     )
   })
 
-  output$download_results <- downloadHandler(
-    filename = function() {
-      ext <- if (identical(input$download_format, "xlsx")) "xlsx" else "csv"
-      paste0(Sys.Date(), "-PolandSL-matching-results", ".", ext)
-    },
-    content = function(file) {
-      tbl <- results_data()
-      req(nrow(tbl) > 0)
+  # SHINYLIVE VERSION ----------------------
+  observeEvent(input$download_results, {
+  tbl <- results_data()
+  req(is.data.frame(tbl), nrow(tbl) > 0)
 
-      if (identical(input$download_format, "xlsx")) {
-        writexl::write_xlsx(tbl, path = file)
-      } else {
-        sep <- input$download_sep %||% ";"
-        data.table::fwrite(
-          x = tbl,
-          file = file,
-          sep = sep,
-          bom = TRUE
-        )
-      }
-    }
+  sep <- input$download_sep %||% ";"
+    
+  tmp <- tempfile(fileext = ".csv")
+  on.exit(unlink(tmp), add = TRUE)
+  
+  data.table::fwrite(
+    x = tbl,
+    file = tmp,
+    sep = sep,
+    bom = TRUE
   )
+  csv_text <- paste(readLines(
+    tmp, 
+    warn = FALSE, 
+    encoding = "UTF-8"
+  ), collapse = "\n")
+  
+  filename <- paste0(Sys.Date(), "-PolandSL-matching-results.csv")
+  
+  session$sendCustomMessage(
+     "download_csv",
+     list(filename = filename, csv = csv_text)
+   )
+  })
 }
+# --------------------------------------------------------
+
+# NO SHINYLIVE VERSION --------------------------------  
+#   output$download_results <- downloadHandler(
+
+#     filename = function() {
+#       # ext <- if (identical(input$download_format, "xlsx")) "xlsx" else "csv"
+#       # paste0(Sys.Date(), "-PolandSL-matching-results", ".", ext)
+#       paste0(Sys.Date(), "-PolandSL-matching-results.csv")
+#     },
+
+#     content = function(file) {
+#       tbl <- results_data()
+#       req(nrow(tbl) > 0)
+
+#       sep <- input$download_sep %||% ";"
+#       data.table::fwrite(
+#          x = tbl,
+#          file = file,
+#          sep = sep,
+#          bom = TRUE
+#        )
+#       if (identical(input$download_format, "xlsx")) {
+#         writexl::write_xlsx(tbl, path = file)
+#       } else {
+#         sep <- input$download_sep %||% ";"
+#         data.table::fwrite(
+#           x = tbl,
+#           file = file,
+#           sep = sep,
+#           bom = TRUE
+#         )
+#       }
+#     }
+#   )
+# }
+# -----------------------------------------------------------
 
 shinyApp(ui, server)
+  
