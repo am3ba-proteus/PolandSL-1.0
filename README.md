@@ -1,18 +1,6 @@
 # Welcome to PolandSL!
 
-**Version:** 1.0
-
-**Last updated:** 2026-12-31
-
-**Article reference:** DOI
-
-**Data set reference:** DOI
-
-**Taxonomic scope:** Vascular flora of Poland
-
-**Contact:** Oleksandra Shcherbyna, University of Wroclaw, Botanical
-Garden, `oleksandra.shcherbyna@phd.uwr.edu.pl`
-(`shcherbyna.oleksandra@gmail.com`)
+> Version: 1.0
 
 ## Overview
 
@@ -23,6 +11,16 @@ status and legal protection status of the vascular plant taxa of Poland.
 The aim of the data set is to serve as a tool for standardizing
 taxonomic data, facilitating conversion between different species lists,
 and enhancing biodiversity research.
+
+> Link to the web application: https://am3ba-proteus.github.io/PolandSL-1.0/
+
+## Article reference
+
+(preprint) https://www.researchgate.net/publication/414698381_Let's_harmonise_it_PolandSL10_-_a_crosswalk_of_the_plant_lists_used_in_Poland_Preprint
+
+## Data set reference
+
+(old version) https://doi.org/10.6084/m9.figshare.33972823
 
 ## Data dictionary
 
@@ -124,3 +122,6 @@ Zając, Adam. 1978. “ATLAS OF DISTRIBUTION OF VASCULAR PLANTS IN POLAND
 </div>
 
 </div>
+
+
+
