@@ -1,0 +1,47 @@
+---
+format: html
+bibliography: references.bib
+---
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
+library(here)
+library(knitr)
+
+col_desc <- read.csv(here("app", "PolandSL-column-description.csv"))
+
+```
+
+# Welcome to PolandSL!
+
+**Version:** 1.0
+
+**Last updated:** 2026-12-31
+
+**Article reference:** DOI
+
+**Data set reference:** DOI
+
+**Taxonomic scope:** Vascular flora of Poland
+
+**Contact:** Oleksandra Shcherbyna, University of Wroclaw, Botanical Garden, `oleksandra.shcherbyna@phd.uwr.edu.pl` (`shcherbyna.oleksandra@gmail.com`)
+
+## Overview
+
+This application uses PolandSL data set containing harmonized nomenclature of the data sources on vascular plants, which are frequently used in Poland. Additionally, the data set contains Red List status and legal protection status of the vascular plant taxa of Poland. The aim of the data set is to serve as a tool for standardizing taxonomic data, facilitating conversion between different species lists, and enhancing biodiversity research.
+
+## Data dictionary
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| output: asis
+
+kable(col_desc)
+```
+
+## Bibliography

@@ -1,0 +1,24 @@
+Column,Description,Source
+PolandSL_taxonID,"Unique number identifier for the taxon (species, subspecies, variety etc.) in PolandSL",PolandSL
+checklist_taxonRank,"One of `hybrid, nothosubspecies, species, subspecies, varietas`",@mirekVascularPlantsPoland2020
+checklist_establishmentMeans,"Establishment status, one of `antropophyte, cultivated, ephemerophyte, erroneously reported for Poland, extinct, native`",@mirekVascularPlantsPoland2020
+checklist_family,Taxon botanical family,@mirekVascularPlantsPoland2020
+redListStatus,Status in *Polish red list of pteridophytes and flowering plants*,@Kazmierczakowa2016_RedList
+isLegallyProtected,"Legal protection status in Poland, one of `yes, no`",@MŚ2014_OchronaRoslin
+checklist_vernacularName,"Taxon Polish common name(s). In case of multiple common names, they are separated by comma",@mirekVascularPlantsPoland2020
+checklist_accepted_scientificName,Full accepted scientific name (with authorship) in *Vascular plants of Poland: An annotated checklist*,@mirekVascularPlantsPoland2020
+checklist_accepted_short_scientificName,Short form of the accepted scientific name (without authorship) in *Vascular plants of Poland: An annotated checklist*,@mirekVascularPlantsPoland2020
+checklist_synonym_scientificName_ (1-4),Synonyms of the accepted scientific name (with authorship) in *Vascular plants of Poland: An annotated checklist*,@mirekVascularPlantsPoland2020
+ATPOL_scientificName_ (1-3),Full scientific names (with authorship) in *Distribution of Vascular Plants project (ATPOL)*,@zajacATLASDISTRIBUTIONVASCULAR1978
+ATPOL_short_scientificName_1,Short scientific name (without authorship) of the primary scientific name in *Distribution of Vascular Plants project (ATPOL)*,@zajacATLASDISTRIBUTIONVASCULAR1978
+PVD_scientificName_ (1-4),Full scientific names (with authorship) in *Polish Vegetation Database (PVD)*,@kackiPolishVegetationDatabase2012
+PVD_short_scientificName_ (1-4),Short scientific names (without authorship) in *Polish Vegetation Database (PVD)*,@kackiPolishVegetationDatabase2012
+PLADIAS_accepted_scientificName,Full accepted scientific name (with authorship) in *Pladias Database of the Czech Flora and Vegetation*,@Kaplan2019_Klic
+PLADIAS_accepted_short_scientificName,Short form of the accepted scientific name (without authorship) in *Pladias Database of the Czech Flora and Vegetation*,@Kaplan2019_Klic
+PLADIAS_synonym_scientificName,Synonym of the accepted scientific name (with authorship) in *Pladias Database of the Czech Flora and Vegetation*,@Kaplan2019_Klic
+EuroSL_accepted_scientificName,Full accepted scientific name (with authorship) in *EuroSL (containing Euro+Med Plantbase backbone)*,@Jansen_EuroSL
+EuroSL_accepted_short_scientificName,Short form of the accepted scientific name (without authorship) in *EuroSL (containing Euro+Med Plantbase backbone)*,@Jansen_EuroSL
+EuroSL_accepted_scientificNameID,ID of the accepted scientific name in *EuroSL (containing Euro+Med Plantbase backbone)*,@Jansen_EuroSL
+PolandSL_aggr_section_scientificName,"If aplicable, species aggregate, spesies *sensu lato* or Taraxacum section to which taxon is assigned ","PolandSL, @mirekVascularPlantsPoland2020"
+PolandSL_aggr_section_nameAccordingTo,"The source of the species aggregate, spesies *sensu lato* or Taraxacum section, one of `checklist, EuroSL, PolandSL`","@mirekVascularPlantsPoland2020, @Jansen_EuroSL, PolandSL"
+EUNIS_aggr_section_scientificName,"If aplicable, species aggregate, spesies *sensu lato* or Taraxacum section to which taxon is assigned based on EUNIS expert system ",@chytryEUNISESyExpertSystem2025
