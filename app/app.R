@@ -82,13 +82,6 @@ ui <- page_navbar(
             buttonLabel = "Select a file...",
             placeholder = "No file imported"
           ),
-          # radioButtons(
-          #   inputId = "delimiter",
-          #   label = "Choose CSV delimiter",
-          #   choices = c("Comma (,)" = ",", "Semicolon (;)" = ";"),
-          #   selected = ";",
-          #   inline = TRUE
-          # )
         ),
         # Choose columns to include in output
         selectizeInput(
@@ -231,7 +224,9 @@ server <- function(input, output, session) {
   # Add required columns
   complete_results <- matching_results |> 
     left_join(
-      y = plsl |> select(all_of(unique(c("PolandSL_taxonID", cols)))),
+      y = plsl |> 
+        mutate(PolandSL_taxonID = as.character(PolandSL_taxonID)) |> 
+        select(all_of(unique(c("PolandSL_taxonID", cols)))),
       by = "PolandSL_taxonID"
     )
     
